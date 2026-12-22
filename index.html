@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#102b3f">
+  <meta name="description" content="Consulta rápida de criterios técnicos por centro de datos, equipo y número de pregunta.">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMAAAADACAIAAADdvvtQAAAEY0lEQVR4nO3dMY4URxiG4Qb5AATOyZxwBFvCRI4dOOIGDn0Qh74BkQNiRybAlyAj5xAOSlqNZqebnvoK6i/0PNnuTteMSu/+PbPqVT959uLlBr2ezn4BrE1ARAREREBEBEREQEQERERARAREREBEBEREQEQERERARAREREBEBEREQEQERERARAREREBEBEREQEQERERARAREREBEBEREQEQERERARAREREBEBEREQEQERERARAREREBEBEREQEQERERARAREREBEBEREQEQERERARAREREBEBEREQEQERERARAREREBEBEREQEQERERARAREREBEvpv9Anb99vr17JdQyN9v3sx+Cbc9efbi5ezXcE06ewpmVCugq3T++ffdpBdSyy+vfr78slRGVQK6TEc3ey5LKpJRiYAe6pHOGQ8ZVWho/qcw9dzrYaMqvFmcPIHaFkinTxtFc+fQzAlU4RfoGzB3G+efwoyfbhW2blpATl5DtA2cOITmTyCWNicg42eguUPIBCIyISAfvr6QKRs7bQI5fw00cTOdwogIiEjdC8pu+vWvHx9/8+3v/419lo9/fn/z+8//+DT4iX764cazvP8w9lm+qGUCupnO5Y+GZLSXzuVPh2R0M53LH62S0QIBHaTz+GHdGR2n8/iR3RkdpPP4YfUzqv4e6GQ93Y9vzteTHLKdrqf78V9f6YD6arj3qL4UOg7sq6F4Q3UD6qvn3mO767n38KSDyg0VDSip5/wKYT3nF8kLKNtQ0YBYRcWA8vFzZp0h4+fMUqOGR80hVDEgFlIuoFHj53i1gePneMGxY6PgECoXEGsREBEBEREQEQERERARAREpF9DYywv3Vht+beHegmMv6Cl4eVC5gFhLxYBGDaHjdQYOoeOlRo2NguNnqxkQCykaUD6EzqwwZAidWSQfHjXHz1Y2oC1r6PyxYUPnD08KKFvPVjmgrbehe4/qbujeA/s6qFzPVjyg7f4a+prraKgvu3trKF7PtsT/hbUmPnudUPi2qQVx5jqh9Kz3/sN24sqe+uk0CwTUHGQ08G+PxxmN/OS/n9Eq6TTLBNQM/zf4m4b/nXr3iZZq5abq74EoTkBEpgV0dQcaEhM3c0JAFW4R8k2asrFOYUTmBNR+V5zFhph7yxUTiMi0gAyhIabf8Wn+BNJQtwpbNzMgH8eGmLuN8++Z6paXHercNnX+KexhCyoM5CXUqWerMIEat/0+w22/P+PqfjNKaq5mc5F0mloBNe4HtadUOk3FgBoZXSqYTlM3IJYw/1MYSxMQEQERERARAREREBEBEREQEQERERARAREREBEBEREQEQERERARAREREBEBEREQEQERERARAREREBEBEREQEQERERARAREREBEBEREQEQERERARAREREBEBEREQEQERERARAREREBEBEREQEQERERARAREREBEBEREQEQERERARAREREBEBEREQEQERERARAREREBEBEREQEQERERCR/wGzXSliQGxUnAAAAABJRU5ErkJggg==" type="image/png">
+  <link rel="apple-touch-icon" href="./icon-192.png">
+  <link rel="stylesheet" href="./styles.css">
+  <title>Semáforo Técnico</title>
+</head>
+<body>
+  <a class="skip" href="#consulta">Ir a la consulta</a>
+  <header class="topbar">
+    <div class="header-inner">
+      <a href="./index.html" class="brand" aria-label="Inicio, Semáforo técnico">
+        <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMAAAADACAIAAADdvvtQAAAEY0lEQVR4nO3dMY4URxiG4Qb5AATOyZxwBFvCRI4dOOIGDn0Qh74BkQNiRybAlyAj5xAOSlqNZqebnvoK6i/0PNnuTteMSu/+PbPqVT959uLlBr2ezn4BrE1ARAREREBEBEREQEQERERARAREREBEBEREQEQERERARAREREBEBEREQEQERERARAREREBEBEREQEQERERARAREREBEBEREQEQERERARAREREBEBEREQEQERERARAREREBEBEREQEQERERARAREREBEBEREQEQERERARAREREBEBEREQEQERERARAREREBEBEREQEQERERARAREREBEvpv9Anb99vr17JdQyN9v3sx+Cbc9efbi5ezXcE06ewpmVCugq3T++ffdpBdSyy+vfr78slRGVQK6TEc3ey5LKpJRiYAe6pHOGQ8ZVWho/qcw9dzrYaMqvFmcPIHaFkinTxtFc+fQzAlU4RfoGzB3G+efwoyfbhW2blpATl5DtA2cOITmTyCWNicg42eguUPIBCIyISAfvr6QKRs7bQI5fw00cTOdwogIiEjdC8pu+vWvHx9/8+3v/419lo9/fn/z+8//+DT4iX764cazvP8w9lm+qGUCupnO5Y+GZLSXzuVPh2R0M53LH62S0QIBHaTz+GHdGR2n8/iR3RkdpPP4YfUzqv4e6GQ93Y9vzteTHLKdrqf78V9f6YD6arj3qL4UOg7sq6F4Q3UD6qvn3mO767n38KSDyg0VDSip5/wKYT3nF8kLKNtQ0YBYRcWA8vFzZp0h4+fMUqOGR80hVDEgFlIuoFHj53i1gePneMGxY6PgECoXEGsREBEBEREQEQERERARAREpF9DYywv3Vht+beHegmMv6Cl4eVC5gFhLxYBGDaHjdQYOoeOlRo2NguNnqxkQCykaUD6EzqwwZAidWSQfHjXHz1Y2oC1r6PyxYUPnD08KKFvPVjmgrbehe4/qbujeA/s6qFzPVjyg7f4a+prraKgvu3trKF7PtsT/hbUmPnudUPi2qQVx5jqh9Kz3/sN24sqe+uk0CwTUHGQ08G+PxxmN/OS/n9Eq6TTLBNQM/zf4m4b/nXr3iZZq5abq74EoTkBEpgV0dQcaEhM3c0JAFW4R8k2asrFOYUTmBNR+V5zFhph7yxUTiMi0gAyhIabf8Wn+BNJQtwpbNzMgH8eGmLuN8++Z6paXHercNnX+KexhCyoM5CXUqWerMIEat/0+w22/P+PqfjNKaq5mc5F0mloBNe4HtadUOk3FgBoZXSqYTlM3IJYw/1MYSxMQEQERERARAREREBEBEREQEQERERARAREREBEBEREQEQERERARAREREBEBEREQEQERERARAREREBEBEREQEQERERARAREREBEBEREQEQERERARAREREBEBEREQEQERERARAREREBEBEREQEQERERARAREREBEBEREQEQERERARAREREBEBEREQEQERERARAREREBEBEREQEQERERCR/wGzXSliQGxUnAAAAABJRU5ErkJggg==" alt="" width="42" height="42">
+        <span><strong>SEMÁFORO</strong><small>Operación de infraestructura</small></span>
+      </a>
+      <div class="header-actions">
+        <span class="connection" id="connection"><span class="status-dot"></span><span id="connection-text">Verificando…</span></span>
+        <button class="top-button" id="help-button" type="button" aria-label="Guía de uso"><span aria-hidden="true">?</span><span>Guía de uso</span></button>
+        <button class="install-button" id="install-button" type="button"><span aria-hidden="true">↓</span><span>Instalar</span></button>
+      </div>
+    </div>
+  </header>
+  <main class="shell" id="consulta">
+    <div class="page-heading">
+      <div>
+        <div class="eyebrow"><span class="tiny-dot"></span> CONSULTA DE GUARDIA</div>
+        <h1>Semáforo técnico</h1>
+        <p>Encuentra el criterio de un punto del recorrido y decide cómo actuar.</p>
+        <p class="review-state">Borrador para validación técnica</p>
+      </div>
+      <div class="summary" aria-label="Cobertura de la guía">
+        <div><strong id="total-count">150</strong><span>criterios</span></div>
+        <div><strong>2</strong><span>centros de datos</span></div>
+      </div>
+    </div>
+    <section class="filter-panel" aria-label="Filtros de consulta">
+      <div class="search-row">
+        <div class="search-group">
+          <label for="search">Buscar pregunta o equipo</label>
+          <div class="input-wrap">
+            <span class="search-icon" aria-hidden="true"></span>
+            <input id="search" type="search" placeholder="Ej. 4.10, generador, UPS, chiller…" autocomplete="off" spellcheck="false">
+            <button type="button" id="clear-search" class="clear-search" aria-label="Limpiar búsqueda" hidden>×</button>
+          </div>
+        </div>
+        <div class="equipment-group">
+          <label for="equipment">Tipo de equipo</label>
+          <select id="equipment"><option value="all">Todos los equipos</option></select>
+        </div>
+      </div>
+      <div class="filter-bottom">
+        <div class="site-filters">
+          <span class="filter-label" id="site-label">Centro de datos</span>
+          <div class="segmented" role="group" aria-labelledby="site-label">
+            <button type="button" class="site-btn active" data-site="all" aria-pressed="true">Todos</button>
+            <button type="button" class="site-btn" data-site="CAP" aria-pressed="false">CAP</button>
+            <button type="button" class="site-btn" data-site="CPP" aria-pressed="false">CPP</button>
+          </div>
+        </div>
+        <div class="quick-filters" aria-label="Accesos rápidos por equipo">
+          <span class="filter-label">Acceso rápido</span>
+          <button class="quick-btn" data-category="generadores" type="button">Generadores</button>
+          <button class="quick-btn" data-category="ups" type="button">UPS</button>
+          <button class="quick-btn" data-category="climatizacion" type="button">Climatización</button>
+          <button class="quick-btn" data-category="chillers" type="button">Chillers</button>
+          <button class="quick-btn" data-category="incendio" type="button">Incendio</button>
+        </div>
+        <button id="reset-filters" type="button" class="reset-btn" hidden>Limpiar filtros</button>
+      </div>
+    </section>
+    <div class="workspace">
+      <section class="results-panel" aria-labelledby="results-title">
+        <div class="list-heading">
+          <div><h2 id="results-title">Puntos de recorrido</h2><p id="result-count" aria-live="polite">Cargando criterios…</p></div>
+          <span class="keyboard-tip" title="Selecciona una pregunta">N.º</span>
+        </div>
+        <div id="result-list" class="result-list" role="list"></div>
+        <div id="empty-results" class="empty-results" hidden>
+          <span class="empty-symbol" aria-hidden="true">⌕</span>
+          <h3>No se encontraron puntos</h3>
+          <p>Prueba con otro equipo, número o centro de datos.</p>
+          <button type="button" id="reset-empty" class="primary-btn">Ver todos</button>
+        </div>
+      </section>
+      <section class="detail-panel" id="detail-panel" aria-labelledby="detail-title">
+        <div class="detail-top">
+          <button type="button" id="back-results" class="back-btn" hidden>← Volver a resultados</button>
+          <div id="detail-meta" class="detail-meta"></div>
+          <div class="detail-actions" id="detail-actions" hidden>
+            <button id="copy-button" type="button" class="outline-btn" title="Copiar criterios al portapapeles"><span aria-hidden="true">▤</span> Copiar</button>
+            <button id="link-button" type="button" class="outline-btn" title="Copiar enlace del punto"><span aria-hidden="true">↗</span> Enlace</button>
+          </div>
+        </div>
+        <div id="detail-content">
+          <div id="selection-placeholder" class="selection-placeholder">
+            <div class="empty-symbol" aria-hidden="true">↖</div>
+            <h2 id="detail-title">Selecciona un punto</h2>
+            <p>Consulta su criterio verde, amarillo y rojo.</p>
+          </div>
+        </div>
+      </section>
+    </div>
+    <footer class="footer">
+      <div><span class="internal-tag">Uso interno</span> Guías de recorrido CAP y CPP</div>
+      <div>Redacción simplificada · 22/12/2026 · <button id="footer-help" class="text-btn" type="button">Criterio de aplicación</button></div>
+    </footer>
+  </main>
+  <dialog id="help-dialog" class="modal" aria-labelledby="help-title">
+    <div class="modal-head"><h2 id="help-title">Guía de uso</h2><button class="close-modal" type="button" aria-label="Cerrar">×</button></div>
+    <div class="modal-body">
+      <p>Selecciona CAP o CPP, escribe el número completo o abreviado de la pregunta (por ejemplo, <strong>4.10</strong> o <strong>10</strong>) o busca por nombre de equipo. Puedes combinar las búsquedas, por ejemplo, <strong>CPP chiller</strong>.</p>
+      <div class="mini-rule green"><b>VERDE · No reportar</b><p>Si el equipo funciona bien y el dato está en rango o puedes comprobar por qué salió de rango, está dentro del límite permitido y conserva su respaldo, anota el dato real. No generes una alerta adicional.</p></div>
+      <div class="mini-rule yellow"><b>AMARILLO · Consultar al equipo</b><p>Si no sabes por qué el dato está fuera de rango o no vuelve a lo normal, consulta al equipo durante el recorrido. No esperes otra ronda si existe riesgo.</p></div>
+      <div class="mini-rule red"><b>ROJO · Reportar inmediatamente</b><p>Si el equipo no funciona cuando se necesita, pierde el respaldo o protección, tiene una alarma crítica o hay riesgo, reporta de inmediato. No esperes el siguiente recorrido.</p></div>
+      <h3>Importante</h3>
+      <p>Esta herramienta reproduce los criterios del borrador de guía semáforo del 22/12/2026. Requiere validación técnica antes de su implementación oficial. No reemplaza los procedimientos autorizados ni modifica reportes obligatorios. No tocar, intervenir, maniobrar o silenciar sistemas sin autorización y procedimiento aplicable.</p>
+      <p class="muted">Datos de referencia: guías de recorrido CAP y CPP. Si no puedes confirmar por qué cambió el dato o cuál es el límite permitido, consulta. Si hay riesgo real, reporta de inmediato.</p>
+    </div>
+  </dialog>
+  <dialog id="install-dialog" class="modal" aria-labelledby="install-title">
+    <div class="modal-head"><h2 id="install-title">Instalar la aplicación</h2><button class="close-modal" type="button" aria-label="Cerrar">×</button></div>
+    <div class="modal-body">
+      <p id="install-message">Abre la aplicación desde un sitio autorizado con HTTPS para instalarla y utilizarla sin conexión después de su primera carga.</p>
+      <ol><li>En Chrome o Edge, abre el menú y busca <strong>Instalar aplicación</strong> o <strong>Agregar a pantalla de inicio</strong>.</li><li>En iPhone o iPad, abre Safari, pulsa Compartir y luego <strong>Añadir a pantalla de inicio</strong>.</li></ol>
+      <p class="muted">La disponibilidad depende del navegador. El modo sin conexión requiere una carga inicial exitosa en el navegador y que los datos se conserven en su almacenamiento. Solo instálala en dispositivos autorizados.</p>
+    </div>
+  </dialog>
+  <div id="toast" class="toast" role="status" hidden></div>
+  <noscript><div class="noscript">Activa JavaScript para consultar los criterios de esta aplicación.</div></noscript>
+  <script src="./data.js"></script>
+  <script src="./search.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
